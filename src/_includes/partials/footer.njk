@@ -1,0 +1,45 @@
+<footer class="bund">
+  <div class="bund__indre">
+    <div class="bund__kontakt">
+      <img class="bund__logo" src="/assets/uploads/kims-univers-logo-rolig.svg" alt="Kims Univers" width="600" height="600" eleventy:ignore>
+      <p class="bund__navn">{{ kontakt.navn }}</p>
+      <p class="bund__titel">{{ kontakt.titel }}</p>
+      <p>{{ kontakt.steder }}</p>
+      <p>Tlf. <a href="{{ kontakt.telefon | telLink }}">{{ kontakt.telefon }}</a></p>
+      <p>Email: <a href="mailto:{{ kontakt.email }}">{{ kontakt.email }}</a></p>
+    </div>
+    <nav class="bund__menu" aria-label="Menu i bunden">
+      <ul>
+        <li><a href="/">Forside</a></li>
+        {%- for punkt in menu %}
+        <li><a href="{{ punkt.url }}">{{ punkt.tekst }}</a></li>
+        {%- endfor %}
+        {%- if not collections.kommendeArrangementer.length %}
+        <li><a href="/arrangementer/">Kommende events</a></li>
+        {%- endif %}
+      </ul>
+    </nav>
+    <div class="bund__social">
+      {#- Ikonerne vises, når linket er udfyldt under Kontakt og indstillinger > Kontaktoplysninger. -#}
+      {%- if kontakt.instagram or kontakt.facebook or kontakt.youtube %}
+      <p class="bund__overskrift">Følg mig</p>
+      <ul class="bund__ikoner">
+        {%- if kontakt.instagram %}
+        <li><a href="{{ kontakt.instagram }}" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></li>
+        {%- endif %}
+        {%- if kontakt.facebook %}
+        <li><a href="{{ kontakt.facebook }}" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.8v3h2.6V21z" fill="currentColor"/></svg></a></li>
+        {%- endif %}
+        {%- if kontakt.youtube %}
+        <li><a href="{{ kontakt.youtube }}" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a></li>
+        {%- endif %}
+      </ul>
+      {%- endif %}
+      <a class="knap knap--lys" href="{{ kontakt.telefon | smsLink(kontakt.sms_tekst) }}">Book via SMS</a>
+    </div>
+  </div>
+  <div class="bund__linje">
+    <p>&copy; {{ build.aar }} {{ kontakt.navn }}</p>
+    <p><a href="/privatlivspolitik/">Privatlivspolitik</a></p>
+  </div>
+</footer>

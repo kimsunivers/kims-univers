@@ -1,0 +1,11 @@
+<section class="kontaktbaand" aria-labelledby="kontakt-overskrift">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <h2 class="sektion__overskrift" id="kontakt-overskrift">Book en session</h2>
+    <p>Jeg tilbyder clairvoyance og healing i {{ kontakt.steder | replace("Frederiksberg og Helsingør", "Helsingør og på Frederiksberg") }}. Send en SMS, så vender jeg tilbage sidst på dagen eller senest dagen efter.</p>
+    <p class="kontaktbaand__knapper">
+      <a class="knap" href="{{ kontakt.telefon | smsLink(kontakt.sms_tekst) }}">Send en SMS</a>
+      <a class="knap knap--omrids" href="{{ kontakt.telefon | telLink }}">Ring {{ kontakt.telefon }}</a>
+    </p>
+  </div>
+</section>

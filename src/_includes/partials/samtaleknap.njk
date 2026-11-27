@@ -1,0 +1,11 @@
+{#- Knappen til en gratis, uforpligtende samtale: øverst på forsiden og nederst på Anbefalinger.
+    Samme mørke knap som resten af siden. Teksterne rettes under Faste sider > Forside > Øverst på forsiden.
+    Forventer: ctaFri (true nederst på Anbefalinger, hvor afsnittet har sin egen tekst, så teksten over knappen ikke vises). -#}
+{%- set ctaTekster = forside.hero %}
+<div class="hero__cta{% if ctaFri %} hero__cta--fri{% endif %}">
+  {%- if ctaTekster.knap_intro and not ctaFri %}
+  <p class="hero__cta-intro">{{ ctaTekster.knap_intro }}</p>
+  {%- endif %}
+  <a class="knap hero__cta-knap" href="{{ kontakt.telefon | smsLink(generelt.samtale.sms_tekst) }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5c.7 4.6 2.6 6.6 7.3 7.4-4.7.8-6.6 2.8-7.3 7.4-.7-4.6-2.6-6.6-7.3-7.4 4.7-.8 6.6-2.8 7.3-7.4z" fill="currentColor"/></svg>{{ ctaTekster.knap_titel or "Skriv til mig" }}</a>
+  <p class="hero__cta-note">{% if ctaTekster.knap_undertekst %}{{ ctaTekster.knap_undertekst }}<span class="hero__cta-prik"> · </span>{% endif %}<span class="hero__cta-nr">SMS&nbsp;{{ kontakt.telefon | replace(" ", "&nbsp;") | safe }}</span></p>
+</div>

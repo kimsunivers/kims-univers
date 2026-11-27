@@ -1,0 +1,22 @@
+{
+  "navn": "Kim Nielsen",
+  "titel": "Healing & Clairvoyance",
+  "telefon": "21 45 17 02",
+  "email": "kontakt@kims-univers.dk",
+  "mobilepay": "",
+  "steder": "Frederiksberg og Helsingør",
+  "adresse": {
+    "gade": "Eremitvej 16A",
+    "postnummer": "3000",
+    "by": "Helsingør"
+  },
+  "adresse2": {
+    "gade": "Lykkeholms Allé 33B, 1. th.",
+    "postnummer": "1902",
+    "by": "Frederiksberg C"
+  },
+  "sms_tekst": "Hej Kim. Jeg vil gerne booke en session. Mit navn er: \nJeg ønsker (clairvoyance, healing eller en kombination): \nSted (Helsingør eller Frederiksberg): \nJeg foretrækker denne dag: ",
+  "instagram": "https://www.instagram.com/kims_univers/",
+  "facebook": "https://www.facebook.com/profile.php?id=61596286121841",
+  "youtube": "https://www.youtube.com/@KimNielsen-b5c"
+}

@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+permalink: /arrangementer/
+eleventyComputed:
+  title: "{{ arrangementside.seo_titel }}"
+  description: "{{ arrangementside.seo_beskrivelse }}"
+---
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <h1>{{ arrangementside.overskrift }}</h1>
+    <p class="sidetop__intro">{{ arrangementside.intro }}</p>
+  </div>
+</header>
+<div class="smal sektion sektion--tæt">
+  {%- set events = collections.kommendeArrangementer %}{% set kort = false %}{% set tomTekst = arrangementside.tom_tekst %}{% set tomUndertekst = arrangementside.tom_undertekst %}
+  {% include "partials/eventliste.njk" %}
+  <p class="centreret events__sms" data-tom-knap{% if events.length %} hidden{% endif %}><a class="knap" href="{{ kontakt.telefon | smsLink("Hej Kim. Giv mig gerne besked, når der er nye events. Mit navn er: ") }}">Send en SMS</a></p>
+</div>

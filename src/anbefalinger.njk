@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+permalink: /anbefalinger/
+bodyClass: side-anbefalinger
+eleventyComputed:
+  title: "{{ anbefalinger.seo_titel }}"
+  description: "{{ anbefalinger.seo_beskrivelse }}"
+---
+{%- set liste = anbefalinger.liste | synlige("samtykke") %}
+{%- set ydelsesnavne = { clairvoyance: "Clairvoyance", healing: "Healing", begge: "Clairvoyance og healing" } %}
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <h1>{{ anbefalinger.overskrift }}</h1>
+    <p class="sidetop__intro">{{ anbefalinger.intro }}</p>
+  </div>
+</header>
+
+<section class="anbside__vaeg" aria-label="Anbefalinger fra kunder">
+  <div class="vaeg">
+    {%- for a in liste %}
+    <figure class="vaegkort">
+      <span class="vaegkort__tegn" aria-hidden="true">&ldquo;</span>
+      <blockquote class="vaegkort__tekst">{{ a.tekst | md | safe }}</blockquote>
+      <figcaption class="vaegkort__hvem">
+        <span class="vaegkort__navn">{{ a.navn }}</span>
+        {%- if a.by %}<span class="vaegkort__by">{{ a.by }}</span>{% endif %}
+        {%- if ydelsesnavne[a.ydelse] %}<span class="vaegkort__ydelse">{{ ydelsesnavne[a.ydelse] }}</span>{% endif %}
+      </figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="anbside__slut daggry" aria-labelledby="anbside-cta">
+  {% include "partials/gnister.njk" %}
+  <div class="stemmer__indre">
+    {% include "partials/lotus.njk" %}
+    <h2 id="anbside-cta">Mærk det selv</h2>
+    <p class="anbside__tekst">{{ generelt.samtale.tekst }}</p>
+    {%- if generelt.samtale.vis %}
+    {% set ctaFri = true %}{% include "partials/samtaleknap.njk" %}
+    {%- endif %}
+    <p class="anbside__note">{{ anbefalinger.note }}</p>
+  </div>
+</section>

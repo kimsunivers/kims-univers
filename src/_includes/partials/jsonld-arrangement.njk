@@ -1,0 +1,15 @@
+{%- set ld = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": titel,
+  "description": kort_tekst,
+  "startDate": start | isoDK,
+  "endDate": (slut or start) | isoDK,
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": { "@type": "Place", "name": sted, "address": { "@type": "PostalAddress", "addressLocality": sted, "addressCountry": "DK" } },
+  "organizer": { "@type": "Person", "name": kontakt.navn, "url": site.url ~ "/" },
+  "image": (billede or generelt.delingsbillede) | absolutUrl(site.url),
+  "url": page.url | absolutUrl(site.url)
+} %}
+<script type="application/ld+json">{{ ld | json | safe }}</script>

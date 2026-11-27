@@ -1,0 +1,23 @@
+<header class="top{% if erForside %} top--forside{% endif %}">
+  <div class="top__indre">
+    <a class="logo" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>
+      {% include "partials/logo-ikon.njk" %}
+      <span class="logo__tekst">
+        <span class="logo__navn">{{ site.brand }}</span>
+        <span class="logo__titel">{{ kontakt.titel }}</span>
+      </span>
+    </a>
+    <button class="menuknap" type="button" aria-expanded="false" aria-controls="hovedmenu" hidden>
+      <span class="menuknap__streger" aria-hidden="true"></span>
+      <span class="menuknap__tekst">Menu</span>
+    </button>
+    <nav class="hovedmenu" id="hovedmenu" aria-label="Hovedmenu">
+      <ul>
+        {%- for punkt in menu %}
+        <li><a href="{{ punkt.url }}"{% if page.url == punkt.url %} aria-current="page"{% endif %}>{{ punkt.tekst }}</a></li>
+        {%- endfor %}
+      </ul>
+      <a class="knap knap--lille hovedmenu__sms" href="{{ kontakt.telefon | smsLink(kontakt.sms_tekst) }}">SMS {{ kontakt.telefon }}</a>
+    </nav>
+  </div>
+</header>

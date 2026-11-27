@@ -1,0 +1,54 @@
+{
+  "overskrift": "Det siger kunderne",
+  "intro": "Her kan du læse, hvordan andre har oplevet en session med clairvoyance eller healing.",
+  "note": "Anbefalingerne er kundernes egne, personlige oplevelser og er gengivet med deres samtykke. De er ikke udtryk for dokumenteret medicinsk effekt, og healing erstatter ikke lægefaglig undersøgelse eller behandling.",
+  "seo_titel": "Anbefalinger af clairvoyance og healing",
+  "seo_beskrivelse": "Læs hvad kunderne siger om clairvoyance og healing hos Kim Nielsen i Helsingør og på Frederiksberg.",
+  "liste": [
+    {
+      "navn": "Berit",
+      "by": "København",
+      "ydelse": "clairvoyance",
+      "tekst": "Det var en meget dragende oplevelse at møde Kim. Allerede fra jeg trådte ind ad døren, følte jeg mig godt tilpas. Under sessionen oplevede jeg flere gange, at han ramte virkelig præcist, bl.a. med mit arbejde.\n\nHer et stykke tid efter dukker der ting op i min hverdag, hvor jeg kan nikke genkendende til noget, han sagde under sessionen.\n\nJeg gik derfra med en følelse af at være blevet set og med en nysgerrighed på alt det, der kan vise sig undervejs. Det var en oplevelse, som jeg varmt kan anbefale til andre, og som jeg stadig tænker tilbage på med stor glæde. Jeg har været hos andre clairvoyanter, men denne oplevelse var speciel, så næste gang jeg har brug for clairvoyance, bliver det hos Kim.",
+      "samtykke": true,
+      "forside": false,
+      "ydelsesside": true
+    },
+    {
+      "navn": "Bibi",
+      "by": "Helsingør",
+      "ydelse": "begge",
+      "tekst": "Hos Kim er man fra start til slut i de absolut tryggeste hænder. Hans nærvær og beroligende væsen skaber et utroligt behageligt rum.\n\nIndsigterne var spot on, og det var en fornøjelse at opleve, hvor håndgribeligt og brugbart han formidler de spirituelle budskaber.\n\nJeg kunne mærke energien arbejde dybt i kroppen under både clairvoyance og healing – det har efterladt mig med en uvurderlig ro i sjæl og krop.\n\nTak for en smuk oplevelse, Kim!",
+      "samtykke": true,
+      "forside": true,
+      "ydelsesside": false
+    },
+    {
+      "navn": "Irene",
+      "by": "Malta",
+      "ydelse": "begge",
+      "tekst": "Jeg har fået både clairvoyance og healing hos Kim og WOW, han er bare en af dem, der bliver bedre og bedre.\n\nClairvoyancen var utrolig præcis og ramte så mange ting, og healingen var helt fantastisk. Jeg blev simpelthen så afslappet og mærkede den skønneste ro i hele kroppen.\n\nKim er varm, nærværende og utrolig behagelig, og man føler sig virkelig i gode hænder hos ham.\n\n🌟🌟🌟🌟🌟 En kæmpe anbefaling fra mig!",
+      "samtykke": true,
+      "forside": false,
+      "ydelsesside": true
+    },
+    {
+      "navn": "John Nielsen",
+      "by": "Ølstykke",
+      "ydelse": "healing",
+      "tekst": "Mit navn er John Nielsen, og jeg er 76 år. Jeg har, på trods af fire operationer i ryggen, fortsat haft konstante smerter. Først da jeg fik tilbudt healing af Kim Nielsen for ca. to år siden, skete der noget usædvanligt. Netop denne dag havde jeg stærke smerter i ryggen og kunne næsten ikke gå. Under healingen blev min ryg/lænd meget varm, og efter en halv time bad Kim mig gå en lang tur, hvilket jeg nu kunne uden smerter. Det bedste er, at jeg nu, med få øvelser dagligt, fortsat er smertefri.\n\nTak til Kim.",
+      "samtykke": true,
+      "forside": false,
+      "ydelsesside": false
+    },
+    {
+      "navn": "Maria",
+      "by": "Virum",
+      "ydelse": "clairvoyance",
+      "tekst": "Jeg havde en helt særlig og hjertevarm oplevelse, som gjorde indtryk.\n\nJeg gik derfra med en rar følelse af ro i mit sind og meget at tænke over.\n\nEn oplevelse, jeg er taknemmelig for, og som jeg varmt kan anbefale andre.",
+      "samtykke": true,
+      "forside": true,
+      "ydelsesside": false
+    }
+  ]
+}

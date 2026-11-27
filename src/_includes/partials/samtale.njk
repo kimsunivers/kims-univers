@@ -1,0 +1,15 @@
+{%- if generelt.samtale.vis %}
+<section class="samtale" aria-labelledby="samtale-overskrift-{{ samtaleId or 'a' }}">
+  <div class="samtale__indre">
+    <div class="samtale__tekst">
+      {% include "partials/lotus.njk" %}
+      <h2 id="samtale-overskrift-{{ samtaleId or 'a' }}">{{ generelt.samtale.overskrift }}</h2>
+      <p>{{ generelt.samtale.tekst }}</p>
+    </div>
+    <div class="samtale__handling">
+      <a class="knap" href="{{ kontakt.telefon | smsLink(generelt.samtale.sms_tekst) }}">{{ generelt.samtale.knaptekst }}</a>
+      <p class="samtale__nummer">eller ring på <a href="{{ kontakt.telefon | telLink }}">{{ kontakt.telefon }}</a></p>
+    </div>
+  </div>
+</section>
+{%- endif %}

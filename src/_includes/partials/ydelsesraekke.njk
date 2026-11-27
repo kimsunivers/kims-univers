@@ -1,0 +1,18 @@
+{#- Forventer: y (ydelsen) og nr (rækkens nummer). Ulige numre spejles (billede til højre), så første ydelse har teksten til venstre. -#}
+<article class="ydelsesraekke{% if nr is odd %} ydelsesraekke--spejl{% endif %}">
+  {%- if y.data.billede %}
+  <a class="ydelsesraekke__foto" href="{{ y.url }}" tabindex="-1" aria-label="Læs om {{ y.data.titel | lower }}">
+    <img src="{{ y.data.billede }}" alt="{{ y.data.billede_alt }}" sizes="(min-width: 56em) 30rem, 90vw" eleventy:widths="480,800,1200">
+  </a>
+  {%- endif %}
+  <div class="ydelsesraekke__tekst">
+    <p class="overtitel">{{ y.data.titel }}</p>
+    <h3 class="ydelsesraekke__overskrift">{{ y.data.overskrift }}</h3>
+    <p class="ydelsesraekke__kort">{{ y.data.kort_tekst }}</p>
+    <ul class="ydelsesraekke__fakta">
+      <li>{{ y.data.varighed }} minutter</li>
+      <li>{{ y.data.pris | kr }}</li>
+    </ul>
+    <a class="knap knap--omrids" href="{{ y.url }}">Læs mere om {{ y.data.titel | lower }}</a>
+  </div>
+</article>

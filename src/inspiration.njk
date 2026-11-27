@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: /inspiration/
+eleventyComputed:
+  title: "{{ inspiration.seo_titel }}"
+  description: "{{ inspiration.seo_beskrivelse }}"
+  noindex: "{{ 'ja' if not (inspiration.videoer | synlige('vis')).length else '' }}"
+---
+{%- set videoer = inspiration.videoer | synlige("vis") %}
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <h1>{{ inspiration.overskrift }}</h1>
+    <p class="sidetop__intro">{{ inspiration.intro }}</p>
+  </div>
+</header>
+<div class="bred sektion sektion--tæt">
+  {%- if videoer.length %}
+  <ul class="videogitter">
+    {%- for v in videoer %}
+    {%- set vid = v.youtube | youtubeId %}
+    <li class="video video--{{ v.format or 'liggende' }}">
+      <div class="video__ramme" data-video="{{ vid }}" data-titel="{{ v.titel }}">
+        {% videoBillede vid, v.billede, "" %}
+        <button class="video__start" type="button">
+          <span class="video__play" aria-hidden="true"></span>
+          <span class="video__tekst">Afspil video<span class="video__note">Videoen hentes fra YouTube, når du klikker</span></span>
+        </button>
+      </div>
+      <h2 class="video__titel">{{ v.titel }}</h2>
+      {%- if v.beskrivelse %}<p>{{ v.beskrivelse }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="centreret events__tomtekst">{{ inspiration.tom_tekst }}</p>
+  {%- endif %}
+</div>

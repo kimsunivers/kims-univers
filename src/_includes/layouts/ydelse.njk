@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+---
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <p class="sidetop__overtitel">{{ titel }}</p>
+    <h1>{{ overskrift }}</h1>
+    <p class="sidetop__fakta">{{ varighed }} minutter · {{ pris | kr }} · {{ kontakt.steder | replace("Frederiksberg og Helsingør", "Helsingør og Frederiksberg") }}</p>
+  </div>
+</header>
+
+<div class="ydelse bred">
+  <article class="ydelse__tekst brødtekst">
+    {%- if billede %}
+    <img class="ydelse__billede" src="{{ billede }}" alt="{{ billede_alt }}" sizes="(min-width: 60em) 40rem, 100vw" eleventy:widths="480,800,1200,1600">
+    {%- endif %}
+    {{ content | safe }}
+  </article>
+  <aside class="ydelse__boks" aria-label="Book {{ titel | lower }}">
+    <div class="bookboks">
+      <h2>{{ titel }}</h2>
+      <dl>
+        <div><dt>Varighed</dt><dd>{{ varighed }} minutter</dd></div>
+        <div><dt>Pris</dt><dd>{{ pris | kr }}</dd></div>
+        <div><dt>Sted</dt><dd>{{ kontakt.steder }}</dd></div>
+      </dl>
+      <a class="knap knap--fuld" href="{{ kontakt.telefon | smsLink(kontakt.sms_tekst) }}">{{ knaptekst or "Book din session" }}</a>
+      <p class="bookboks__note">Send en SMS til <a href="{{ kontakt.telefon | telLink }}">{{ kontakt.telefon }}</a>. Jeg svarer sidst på dagen eller senest dagen efter.</p>
+      {%- if prisside.klippekort.pris %}
+      <p class="bookboks__note">Klippekort: {{ prisside.klippekort.antal }} for {{ prisside.klippekort.pris | kr }}</p>
+      {%- endif %}
+    </div>
+  </aside>
+</div>
+
+{%- set liste = anbefalinger.liste | synlige("samtykke") | synlige("ydelsesside") | tilYdelse(page.fileSlug) %}
+{%- set overskrift = "Det siger kunderne" %}{% set knaptekst = "Læs flere anbefalinger" %}{% set stemmeId = page.fileSlug %}
+{% include "partials/stemmer.njk" %}
+
+{% set samtaleId = page.fileSlug %}{% include "partials/samtale.njk" %}
+
+{%- set andre = collections.ydelser | undtagen(page.url) %}
+{%- if andre.length %}
+<section class="sektion ydelser-sektion" aria-labelledby="andre-ydelser">
+  {% include "partials/ornament-sol.njk" %}
+  <div class="bred">
+    <h2 class="sektion__overskrift" id="andre-ydelser">Måske også interessant</h2>
+    <div class="ydelsesraekker">
+      {%- for y in andre %}{% set nr = loop.index %}{% include "partials/ydelsesraekke.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

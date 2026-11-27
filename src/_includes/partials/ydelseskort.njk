@@ -1,0 +1,14 @@
+<li class="ydelseskort">
+  <a class="ydelseskort__link" href="{{ y.url }}">
+    {%- if y.data.billede %}
+    <span class="ydelseskort__foto"><img src="{{ y.data.billede }}" alt="{{ y.data.billede_alt }}" sizes="(min-width: 62em) 36rem, (min-width: 48em) 50vw, 100vw" eleventy:widths="480,800,1200"></span>
+    {%- endif %}
+    <span class="ydelseskort__tekst">
+      <span class="ydelseskort__titel">{{ y.data.titel }}</span>
+      <span class="ydelseskort__overskrift">{{ y.data.overskrift }}</span>
+      <span class="ydelseskort__kort">{{ y.data.kort_tekst }}</span>
+      <span class="ydelseskort__pris">{{ y.data.varighed }} minutter · {{ y.data.pris | kr }}</span>
+      <span class="ydelseskort__mere">Læs mere om {{ y.data.titel | lower }}</span>
+    </span>
+  </a>
+</li>

@@ -1,0 +1,20 @@
+{%- set adr = kontakt.adresse %}
+{%- set ld = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": kontakt.navn ~ ", " ~ kontakt.titel,
+  "description": generelt.seo_beskrivelse,
+  "url": site.url ~ "/",
+  "image": generelt.delingsbillede | absolutUrl(site.url),
+  "telephone": "+45 " ~ kontakt.telefon,
+  "email": kontakt.email,
+  "areaServed": ["Helsingør", "Frederiksberg"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "" if (adr.gade | erPladsholder) else adr.gade,
+    "postalCode": adr.postnummer,
+    "addressLocality": adr.by,
+    "addressCountry": "DK"
+  }
+} %}
+<script type="application/ld+json">{{ ld | json | safe }}</script>

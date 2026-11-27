@@ -1,0 +1,130 @@
+---
+layout: layouts/base.njk
+permalink: /
+erForside: true
+bodyClass: side-forside
+jsonld: forside
+eleventyComputed:
+  title: "{{ forside.seo_titel }}"
+  description: "{{ forside.seo_beskrivelse }}"
+---
+{%- set hero = forside.hero %}
+{%- set intro = forside.intro %}
+{%- set menu = collections | menuPunkter(inspiration) %}
+<section class="hero hero--{{ hero.fokus or 'venstre' }}" aria-labelledby="hero-titel">
+  <div class="hero__billede">
+    <img src="{{ hero.billede }}" alt="{{ hero.billede_alt }}" sizes="100vw" loading="eager" fetchpriority="high" eleventy:widths="800,1200,1800,2400,2752">
+  </div>
+  <div class="hero__tekst">
+    <p class="hero__navn">{{ site.brand }}</p>
+    <h1 class="hero__overskrift" id="hero-titel">
+      {%- for del in hero.overskrift.split("·") %}{% if not loop.first %}<span class="prik" aria-hidden="true"> · </span>{% endif %}<span class="del">{{ del | trim }}</span>{% endfor -%}
+    </h1>
+    <div class="hero__ornament" aria-hidden="true">
+      <span></span>
+      <svg viewBox="0 0 64 40" focusable="false"><g fill="currentColor"><path d="M32 3c6 7 6 16.5 0 25.5-6-9-6-18.5 0-25.5z"/><path d="M31 29c-4-8-11-12.5-19-12.5 1 8 8.5 13 19 12.5z" opacity=".85"/><path d="M33 29c4-8 11-12.5 19-12.5-1 8-8.5 13-19 12.5z" opacity=".85"/></g></svg>
+      <span></span>
+    </div>
+    <p class="hero__steder">{{ hero.steder }}</p>
+    {%- if hero.undertekst %}<p class="hero__undertekst">{{ hero.undertekst }}</p>{% endif %}
+    <nav class="hero__menu" aria-label="Genveje">
+      <ul>
+        {#- Anbefalinger og Inspiration står længere nede på forsiden og i menuen i toppen og bunden -#}
+        {%- for punkt in menu %}{% if punkt.url not in ["/anbefalinger/", "/inspiration/"] %}
+        <li><a class="pille" href="{{ punkt.url }}">{{ punkt.tekst }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </nav>
+    {%- if generelt.samtale.vis and hero.knap_titel %}
+    {% include "partials/samtaleknap.njk" %}
+    {%- endif %}
+  </div>
+</section>
+
+{%- set video = forside.video %}{% set videoId = video.youtube | youtubeId if video else "" %}{% set videoFormat = video.format or "staaende" if video else "" %}
+{%- set flereVideoer = (inspiration.videoer | synlige("vis")).length %}
+{%- if videoId %}
+{#- Velkomst med video lige under toppen, før den personlige hilsen. Videoen hentes først fra YouTube, når man klikker, og afspilles i et vindue. -#}
+<section class="sektion videoomtale videoomtale--{{ videoFormat }}" aria-labelledby="video-overskrift">
+  <div class="bred videoomtale__gitter">
+    <div class="videoomtale__tekst">
+      {%- if video.overtitel %}<p class="overtitel">{{ video.overtitel }}</p>{% endif %}
+      <h2 id="video-overskrift">{{ video.overskrift or video.overtitel or "Video" }}</h2>
+      {%- if video.tekst %}<p class="videoomtale__brød">{{ video.tekst }}</p>{% endif %}
+    </div>
+    <div class="videoomtale__video">
+      <button class="videoomtale__ramme" type="button" data-videovindue="{{ videoId }}" data-format="{{ videoFormat }}" data-titel="{{ video.overskrift or 'Video' }}" aria-haspopup="dialog" aria-label="Afspil videoen">
+        {% videoBillede videoId, video.billede, "", videoFormat %}
+        <span class="videoomtale__play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="videoomtale__knapper">
+      <button class="knap" type="button" data-videovindue="{{ videoId }}" data-format="{{ videoFormat }}" data-titel="{{ video.overskrift or 'Video' }}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Afspil video</button>
+      {%- if kontakt.youtube %}
+      <a class="knap knap--omrids" href="{{ kontakt.youtube }}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg>Følg mig på YouTube</a>
+      {%- endif %}
+      {%- if flereVideoer and video.knaptekst %}
+      <a class="videoomtale__flere" href="/inspiration/">{{ video.knaptekst }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="sektion hilsen" aria-labelledby="hilsen-overskrift">
+  <div class="bred hilsen__gitter">
+    {%- if intro.billede %}
+    <figure class="hilsen__billede">
+      <img src="{{ intro.billede }}" alt="{{ intro.billede_alt }}" sizes="(min-width: 62em) 24rem, 22rem" eleventy:widths="400,720">
+    </figure>
+    {%- endif %}
+    <div class="hilsen__tekst">
+      {%- if intro.overtitel %}<p class="overtitel">{{ intro.overtitel }}</p>{% endif %}
+      <h2 id="hilsen-overskrift">{{ intro.overskrift }}</h2>
+      <div class="brødtekst">{{ intro.tekst | md | safe }}</div>
+      {%- if intro.underskrift %}
+      <p class="hilsen__underskrift"><span>{{ intro.hilsen }}</span><span class="signatur">{{ intro.underskrift }}</span></p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="sektion ydelser-sektion" aria-labelledby="ydelser-overskrift">
+  {% include "partials/ornament-sol.njk" %}
+  <div class="bred">
+    <h2 class="sektion__overskrift" id="ydelser-overskrift">{{ forside.ydelser_overskrift }}</h2>
+    <div class="ydelsesraekker">
+      {%- for y in collections.ydelser %}{% set nr = loop.index %}{% include "partials/ydelsesraekke.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sektion" aria-labelledby="events-overskrift">
+  <div class="bred todelt">
+    <div class="eventboks">
+      <h2 class="sektion__overskrift sektion__overskrift--venstre" id="events-overskrift">{{ forside.arrangementer.overskrift }}</h2>
+      <p>{{ forside.arrangementer.tekst }}</p>
+      {%- set events = collections.kommendeArrangementer %}{% set kort = true %}{% set tomTekst = arrangementside.tom_tekst %}{% set tomUndertekst = "" %}
+      {% include "partials/eventliste.njk" %}
+      <a class="knap knap--omrids" href="/arrangementer/">{{ forside.arrangementer.knaptekst }}</a>
+    </div>
+    <div class="prisboks">
+      <h2 class="sektion__overskrift sektion__overskrift--venstre">{{ forside.priser.overskrift }}</h2>
+      {% include "partials/prisliste.njk" %}
+      <a class="knap knap--omrids" href="/priser-og-kontakt/">{{ forside.priser.knaptekst }}</a>
+    </div>
+  </div>
+</section>
+
+{%- set liste = anbefalinger.liste | synlige("samtykke") | synlige("forside") %}
+{%- set overskrift = forside.anbefalinger.overskrift %}{% set knaptekst = forside.anbefalinger.knaptekst %}{% set stemmeId = "forside" %}
+{% include "partials/stemmer.njk" %}
+
+{% include "partials/kontaktbaand.njk" %}
+
+{%- if videoId %}
+<dialog class="videovindue" data-videovindue-dialog aria-label="Video">
+  <div class="videovindue__ramme"></div>
+  <button class="videovindue__luk" type="button" aria-label="Luk videoen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</dialog>
+{%- endif %}

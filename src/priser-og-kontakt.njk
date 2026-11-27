@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+permalink: /priser-og-kontakt/
+eleventyComputed:
+  title: "{{ prisside.seo_titel }}"
+  description: "{{ prisside.seo_beskrivelse }}"
+---
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <h1>{{ prisside.overskrift }}</h1>
+  </div>
+</header>
+
+<section class="sektion sektion--tæt">
+  <div class="bred todelt todelt--kontakt">
+    <div class="kontaktkort">
+      <h2>Kontakt</h2>
+      <div class="brødtekst">{{ prisside.kontakt_tekst | md | safe }}</div>
+      <p class="kontaktkort__knapper">
+        <a class="knap" href="{{ kontakt.telefon | smsLink(kontakt.sms_tekst) }}">Send en SMS</a>
+        <a class="knap knap--omrids" href="{{ kontakt.telefon | telLink }}">Ring {{ kontakt.telefon }}</a>
+      </p>
+      <dl class="kontaktliste">
+        <div><dt>SMS og telefon</dt><dd><a href="{{ kontakt.telefon | telLink }}">{{ kontakt.telefon }}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ kontakt.email }}">{{ kontakt.email }}</a></dd></div>
+        {%- set a1 = kontakt.adresse %}{% set a2 = kontakt.adresse2 %}{% set toAdresser = a2 and a2.gade %}
+        <div><dt>{{ "Adresser" if toAdresser else "Adresse" }}</dt><dd>
+          <span class="kontaktliste__adresse">{{ a1.gade }}<br>{{ a1.postnummer }} {{ a1.by }}</span>
+          {%- if toAdresser %}<span class="kontaktliste__adresse">{{ a2.gade }}<br>{{ a2.postnummer }} {{ a2.by }}</span>{% endif -%}
+        </dd></div>
+        <div><dt>Sessioner</dt><dd>{{ kontakt.steder }}</dd></div>
+      </dl>
+    </div>
+    <div class="priskort">
+      <h2>Priser</h2>
+      {% set udenKlippekort = true %}{% include "partials/prisliste.njk" %}
+      {%- set kk = prisside.klippekort %}
+      {%- if kk and kk.pris %}
+      <div class="klippekort">
+        <h3>{{ kk.overskrift }}</h3>
+        <p>{{ kk.tekst }}</p>
+        <p class="klippekort__pris">{{ kk.antal }}: {{ kk.pris | kr }}</p>
+        <p class="lille">{{ kk.note }}</p>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+{% set samtaleId = "pris" %}{% include "partials/samtale.njk" %}

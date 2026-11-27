@@ -1,0 +1,15 @@
+<dl class="prisliste">
+  {%- for y in collections.ydelser %}
+  <div class="prisliste__raekke">
+    <dt>{{ y.data.titel }} <span>{{ y.data.varighed }} minutter</span></dt>
+    <dd>{{ y.data.pris | kr }}</dd>
+  </div>
+  {%- endfor %}
+  {%- set kk = prisside.klippekort %}
+  {%- if kk and kk.pris and not udenKlippekort %}
+  <div class="prisliste__raekke">
+    <dt>{{ kk.overskrift }} <span>{{ kk.antal }}</span></dt>
+    <dd>{{ kk.pris | kr }}</dd>
+  </div>
+  {%- endif %}
+</dl>

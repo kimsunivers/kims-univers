@@ -1,0 +1,25 @@
+{
+  "name": "kim-nielsen-hjemmeside",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hjemmeside for Kim Nielsen, Healing & Clairvoyance",
+  "scripts": {
+    "start": "node scripts/dev.js",
+    "build": "eleventy",
+    "test": "node tests/samlet-test.mjs",
+    "test:felter": "node tests/felt-test.mjs"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "7.1.1",
+    "markdown-it": "14.1.0"
+  },
+  "devDependencies": {
+    "chokidar": "4.0.3",
+    "js-yaml": "4.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

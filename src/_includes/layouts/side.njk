@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+---
+{%- if page.fileSlug == "om-mig" %}
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    <p class="sidetop__overtitel">{{ titel }}</p>
+    <h1>{{ overskrift }}</h1>
+  </div>
+</header>
+<div class="ommig bred">
+  {%- if billede %}
+  <div class="ommig__billede">
+    <img src="{{ billede }}" alt="{{ billede_alt }}" sizes="(min-width: 60em) 28rem, 100vw" eleventy:widths="480,800,1200">
+  </div>
+  {%- endif %}
+  <div class="ommig__tekst brødtekst">
+    {{ content | safe }}
+    <p class="ommig__knapper">
+      <a class="knap" href="/clairvoyance/">Clairvoyance</a>
+      <a class="knap" href="/healing/">Healing</a>
+    </p>
+  </div>
+</div>
+{% set samtaleId = "ommig" %}{% include "partials/samtale.njk" %}
+{%- else %}
+<header class="sidetop">
+  <div class="smal centreret">
+    <h1>{{ overskrift or titel }}</h1>
+  </div>
+</header>
+<div class="smal brødtekst sektion sektion--tæt">
+  {{ content | safe }}
+</div>
+{%- endif %}

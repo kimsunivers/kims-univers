@@ -1,0 +1,47 @@
+{
+  "hero": {
+    "overskrift": "Clairvoyance · Healing",
+    "steder": "Helsingør / Frederiksberg",
+    "undertekst": "",
+    "billede": "/assets/uploads/forside-kim-univers.webp",
+    "billede_alt": "Kim Nielsen smiler foran en sø i morgenlys, hvor solen står som en lysende globus",
+    "fokus": "venstre",
+    "knap_intro": "Er du nysgerrig, men lidt usikker på, om du skal booke en aftale? Så er du velkommen til at skrive til mig her.",
+    "knap_titel": "Skriv til mig",
+    "knap_undertekst": "Gratis og uforpligtende 15 min. samtale"
+  },
+  "intro": {
+    "overtitel": "Om mig",
+    "overskrift": "Kom hjem til dig selv",
+    "tekst": "Mit navn er Kim Nielsen, og jeg er uddannet clairvoyant og healer, først hos Gjertrud Berlon og senere hos Sebbastian Lorantius. I en travl og hektisk hverdag med mange krav og forventninger har du mere end nogensinde før behov for at komme hjem til dig selv. Et sted med større ro, balance og overblik.\n\nHos mig får du et trygt rum, hvor der er 100 % fokus på dig. En clairvoyance kan hjælpe dig med at se dit liv i et nyt perspektiv, give dig brugbare værktøjer til at komme videre i livet og måske opdage mere af alt det, du allerede rummer.\n\nHealingen skaber større ro og balance i kroppen og på den måde også et mere balanceret sind og fornyet energi.",
+    "billede": "/assets/uploads/kim-velkommen.webp",
+    "billede_alt": "Sort-hvidt portræt af Kim Nielsen, der sidder og smiler",
+    "hilsen": "Kærlig hilsen",
+    "underskrift": "Kim"
+  },
+  "video": {
+    "overtitel": "Velkommen",
+    "overskrift": "Et lille indblik i mit univers",
+    "tekst": "Se den korte video, hvor jeg fortæller om mig selv og mit arbejde. Følg mig gerne på YouTube, hvor der kommer flere videoer.",
+    "youtube": "https://youtube.com/shorts/QgryMo6gdLM?feature=share",
+    "billede": "",
+    "format": "staaende",
+    "knaptekst": "Se flere videoer"
+  },
+  "ydelser_overskrift": "Det kan jeg hjælpe dig med",
+  "arrangementer": {
+    "overskrift": "Kommende events",
+    "tekst": "Foredrag, åndeaftener, gruppehealing og workshops. Se hvad der er på vej.",
+    "knaptekst": "Se kommende events"
+  },
+  "priser": {
+    "overskrift": "Priser",
+    "knaptekst": "Se priser og kontakt"
+  },
+  "anbefalinger": {
+    "overskrift": "Det siger kunderne",
+    "knaptekst": "Læs flere anbefalinger"
+  },
+  "seo_titel": "Clairvoyance og healing i Helsingør og på Frederiksberg",
+  "seo_beskrivelse": "Kim Nielsen er uddannet healer og clairvoyant. Få nye perspektiver, ro og balance med en session i Helsingør eller på Frederiksberg. Book via SMS."
+}

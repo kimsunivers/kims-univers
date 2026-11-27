@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+jsonld: arrangement
+---
+<header class="sidetop">
+  <div class="smal centreret">
+    {% include "partials/lotus.njk" %}
+    {%- if type %}<p class="sidetop__overtitel">{{ type }}</p>{% endif %}
+    <h1>{{ titel }}</h1>
+    <p class="sidetop__fakta">{{ start | periodeTekst(slut) }}</p>
+  </div>
+</header>
+<div class="smal sektion sektion--tæt">
+  <p class="afholdt" data-afholdt-besked data-sidste-dag="{{ start | sidsteDag(slut) }}"{% if not afholdt %} hidden{% endif %}>Dette arrangement er afholdt. <a href="/arrangementer/">Se kommende events</a>.</p>
+  <dl class="eventfakta">
+    <div><dt>Hvornår</dt><dd>{{ start | periodeTekst(slut) }}</dd></div>
+    {%- if sted %}<div><dt>Hvor</dt><dd>{{ sted }}</dd></div>{% endif %}
+    {%- if pris %}<div><dt>Pris</dt><dd>{{ pris }}</dd></div>{% endif %}
+  </dl>
+  {%- if billede %}
+  <img class="ydelse__billede" src="{{ billede }}" alt="{{ billede_alt }}" sizes="(min-width: 44em) 40rem, 100vw" eleventy:widths="480,800,1200">
+  {%- endif %}
+  <div class="brødtekst">{{ content | safe }}</div>
+  <div class="tilmelding" data-tilmelding{% if afholdt %} hidden{% endif %}>
+    <h2>Tilmelding</h2>
+    <p>{{ tilmelding or "Tilmelding via SMS." }}</p>
+    <a class="knap" href="{{ kontakt.telefon | smsLink("Hej Kim. Jeg vil gerne tilmelde mig: " ~ titel ~ ".\nMit navn er: \nAntal pladser: ") }}">Tilmeld dig via SMS</a>
+    {%- if kontakt.mobilepay and pris %}
+    <p class="tilmelding__betaling">Betal {{ pris }} pr. person via MobilePay til <strong>{{ kontakt.mobilepay }}</strong>. Skriv dit navn og &bdquo;{{ titel }}&ldquo; i beskeden.</p>
+    {%- endif %}
+  </div>
+</div>

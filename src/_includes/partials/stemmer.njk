@@ -1,0 +1,36 @@
+{#- Anbefalinger én ad gangen (forsiden og ydelsessiderne). Forventer: liste, overskrift, knaptekst, stemmeId -#}
+{%- if liste.length %}
+<section class="stemmer daggry" aria-labelledby="stemmer-{{ stemmeId }}" data-stemmer>
+  {% include "partials/ornament-sol.njk" %}
+  {% include "partials/gnister.njk" %}
+  <div class="stemmer__indre">
+    <p class="overtitel">Anbefalinger</p>
+    <h2 class="stemmer__overskrift" id="stemmer-{{ stemmeId }}">{{ overskrift }}</h2>
+    <div class="stemmer__kort">
+        <span class="stemmer__medaljon" aria-hidden="true">&ldquo;</span>
+        <div class="stemmer__karrusel" data-karrusel>
+          {%- for a in liste %}
+          <figure class="stemme" data-stemme>
+            <blockquote class="stemme__tekst">{{ a.tekst | md | safe }}</blockquote>
+            <figcaption class="stemme__hvem">
+              <span class="stemme__skille" aria-hidden="true"><svg viewBox="-1 -1 2 2" focusable="false"><path d="M0 -1C.06 -.38 .38 -.06 1 0C.38 .06 .06 .38 0 1C-.06 .38 -.38 .06 -1 0C-.38 -.06 -.06 -.38 0 -1Z"/></svg></span>
+              <span class="stemme__navn">{{ a.navn }}</span>
+              {%- if a.by %}<span class="stemme__by">{{ a.by }}</span>{% endif %}
+            </figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+    </div>
+    {%- if liste.length > 1 %}
+    <div class="stemmer__styring" data-styring hidden>
+      <button class="stemmer__pil" type="button" data-forrige aria-label="Forrige anbefaling"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6.5 5.5 12 11 17.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="stemmer__prikker">
+        {%- for a in liste %}<button class="stemmer__prik" type="button" data-prik="{{ loop.index0 }}" aria-label="Anbefaling fra {{ a.navn }}"></button>{% endfor %}
+      </div>
+      <button class="stemmer__pil" type="button" data-naeste aria-label="Næste anbefaling"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    {%- endif %}
+    <a class="knap knap--omrids stemmer__knap" href="/anbefalinger/">{{ knaptekst }}</a>
+  </div>
+</section>
+{%- endif %}

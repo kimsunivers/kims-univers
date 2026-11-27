@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set fuldTitel = title ~ " | " ~ kontakt.navn if title else kontakt.navn ~ ", " ~ kontakt.titel %}
+  {%- set beskrivelse = description or generelt.seo_beskrivelse %}
+  {%- set delBillede = (ogBillede or generelt.delingsbillede) | absolutUrl(site.url) %}
+  <title>{{ fuldTitel }}</title>
+  <meta name="description" content="{{ beskrivelse }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ page.url | absolutUrl(site.url) }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:site_name" content="{{ kontakt.navn }}, {{ kontakt.titel }}">
+  <meta property="og:title" content="{{ title or fuldTitel }}">
+  <meta property="og:description" content="{{ beskrivelse }}">
+  <meta property="og:url" content="{{ page.url | absolutUrl(site.url) }}">
+  <meta property="og:image" content="{{ delBillede }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBF6EE">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {%- if erForside %}
+  <link rel="preload" href="/assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {%- endif %}
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
+  {%- if jsonld == "forside" %}{% include "partials/jsonld-forside.njk" %}{% endif %}
+  {%- if jsonld == "arrangement" %}{% include "partials/jsonld-arrangement.njk" %}{% endif %}
+</head>
+{%- set menu = collections | menuPunkter(inspiration) %}
+<body class="{{ bodyClass }}"{% if generelt.sidebanner %} style="--sidebanner: url('{{ generelt.sidebanner }}')"{% endif %}>
+  <a class="spring-over" href="#indhold">Gå til indhold</a>
+  {% include "partials/header.njk" %}
+  <main id="indhold">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>

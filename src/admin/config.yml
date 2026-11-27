@@ -1,0 +1,383 @@
+# Kontrolpanel til Kim Nielsens hjemmeside (Sveltia CMS)
+# Hvert felt skriver til præcis den fil, som siden læser fra. Se README.md.
+
+backend:
+  name: github
+  repo: kimsunivers/kims-univers
+  branch: main
+  base_url: https://api.netlify.com # Login via GitHub OAuth gennem Netlify
+  # skip_ci: true # Slå til, hvis der gemmes meget. Så bygges siden ikke ved hver gemning.
+  commit_messages:
+    create: 'Opretter {{collection}}: "{{slug}}"'
+    update: 'Opdaterer {{collection}}: "{{slug}}"'
+    delete: 'Sletter {{collection}}: "{{slug}}"'
+    uploadMedia: 'Uploader billede "{{path}}"'
+    deleteMedia: 'Sletter billede "{{path}}"'
+
+publish_mode: simple
+app_title: Kontrolpanel, Kim Nielsen
+site_url: https://kims-univers.netlify.app
+logo_url: /favicon.svg
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2400
+          height: 2400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  yaml:
+    quote: double
+
+editor:
+  preview: false
+
+collections:
+  # ---------------------------------------------------------------
+  - name: ydelser
+    label: Ydelser
+    label_singular: Ydelse
+    icon: spa
+    description: Clairvoyance og healing. Hver ydelse har sin egen side, og prisen vises automatisk alle steder.
+    folder: src/ydelser
+    extension: md
+    format: frontmatter
+    identifier_field: titel
+    slug:
+      template: "{{fields.titel}}"
+      editable: false
+    reorder: true
+    fields:
+      - { name: titel, label: Navn på ydelsen, widget: string, hint: "Vises i menuen og som lille overskrift, fx Clairvoyance." }
+      - { name: overskrift, label: Overskrift, widget: string, hint: "Den store overskrift øverst på siden." }
+      - { name: kort_tekst, label: Kort beskrivelse, widget: text, hint: "1 til 2 sætninger. Vises på kortet på forsiden." }
+      - { name: varighed, label: Varighed i minutter, widget: number, value_type: int, min: 1 }
+      - { name: pris, label: Pris i kroner, widget: number, value_type: int, min: 0, hint: "Kun tallet, fx 900. Prisen vises på forsiden, på siden og under Pris og kontakt." }
+      - { name: billede, label: Billede, widget: image, required: false, choose_url: false }
+      - { name: billede_alt, label: Beskrivelse af billedet, widget: string, required: false, hint: "Kort beskrivelse til blinde og til Google, fx Kim giver healing i sin klinik." }
+      - { name: knaptekst, label: Tekst på bookingknappen, widget: string, default: "Book din session" }
+      - name: body
+        label: Tekst på siden
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+        editor_components: []
+        hint: "Brug Overskrift 2 til mellemoverskrifter."
+      - { name: seo_titel, label: Titel i Google, widget: string, required: false, hint: "Ca. 50 tegn. Fx Healing i Helsingør og på Frederiksberg." }
+      - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text, required: false, hint: "Ca. 150 tegn. Vises under titlen i Googles søgeresultater." }
+
+  # ---------------------------------------------------------------
+  - name: arrangementer
+    label: Kommende events
+    label_singular: Event
+    icon: event
+    description: Foredrag, åndeaftener, gruppehealing og workshops. Et event forsvinder automatisk dagen efter, det er afholdt.
+    folder: src/arrangementer
+    extension: md
+    format: frontmatter
+    identifier_field: titel
+    slug:
+      template: "{{fields.titel}}"
+      editable: false
+    summary: "{{titel}} ({{start}})"
+    sortable_fields: [start, titel]
+    fields:
+      - { name: titel, label: Titel, widget: string, hint: "Skriv gerne datoen med i titlen, fx Åndeaften 18. marts. Adressen på siden laves ud fra titlen, første gang du gemmer." }
+      - name: type
+        label: Type
+        widget: select
+        options: [Foredrag, Åndeaften, Gruppehealing, Workshop, Spirituelt arrangement, Andet]
+        default: Åndeaften
+      - { name: start, label: Start, widget: datetime, format: "YYYY-MM-DDTHH:mm", hint: "Dato og klokkeslæt i dansk tid." }
+      - { name: slut, label: Slut, widget: datetime, format: "YYYY-MM-DDTHH:mm", required: false, hint: "Valgfri. Brug samme dato, hvis det kun varer én aften." }
+      - { name: sted, label: Sted, widget: string, hint: "Fx Helsingør eller den fulde adresse." }
+      - { name: pris, label: Pris, widget: string, required: false, hint: "Skriv prisen som tekst, fx 250 kr." }
+      - { name: kort_tekst, label: Kort beskrivelse, widget: text, hint: "1 til 2 sætninger. Bruges i Google og når siden deles." }
+      - { name: tilmelding, label: Tekst om tilmelding, widget: text, default: "Tilmelding via SMS. Skriv dit navn og antal pladser." }
+      - { name: billede, label: Billede, widget: image, required: false, choose_url: false }
+      - { name: billede_alt, label: Beskrivelse af billedet, widget: string, required: false }
+      - { name: vis, label: Vis på hjemmesiden, widget: boolean, default: true, hint: "Slå fra for at gemme et event som kladde." }
+      - name: body
+        label: Beskrivelse
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, bulleted-list, numbered-list]
+        editor_components: []
+
+  # ---------------------------------------------------------------
+  - name: sider
+    label: Faste sider
+    icon: description
+    description: Forsiden og de faste sider.
+    files:
+      - name: forside
+        label: Forside
+        icon: home
+        file: src/_data/forside.json
+        fields:
+          - name: hero
+            label: Øverst på forsiden
+            widget: object
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string, hint: "Brug · mellem ordene, fx Clairvoyance · Healing. På mobil står de på hver sin linje." }
+              - { name: steder, label: Linje under overskriften, widget: string }
+              - { name: undertekst, label: Lille tekst, widget: string, required: false, hint: "Står under byerne. Tomt felt = ingen tekst." }
+              - { name: billede, label: Stort billede, widget: image, choose_url: false, hint: "Bredt billede i formatet 16:9, mindst 2400 pixels bredt. Personen skal stå i venstre side, så teksten kan stå i himlen til højre." }
+              - { name: billede_alt, label: Beskrivelse af billedet, widget: string }
+              - { name: knap_intro, label: Tekst over knappen, widget: text, required: false, hint: "Invitationen over knappen til den gratis samtale. Fx Er du nysgerrig, men lidt usikker på, om du skal booke en aftale? Så er du velkommen til at skrive til mig her." }
+              - { name: knap_titel, label: Tekst på knappen, widget: string, required: false, hint: "Knappen til den gratis samtale under menuen (og nederst på Anbefalinger). Tomt felt = ingen knap på forsiden. Fx Skriv til mig" }
+              - { name: knap_undertekst, label: Lille tekst under knappen, widget: string, required: false, hint: "Telefonnummeret tilføjes automatisk. Fx Gratis og uforpligtende 15 min. samtale" }
+              - name: fokus
+                label: Hvad skal altid kunne ses på mobil?
+                widget: select
+                options:
+                  - { label: Venstre del af billedet, value: venstre }
+                  - { label: Midten af billedet, value: midt }
+                  - { label: Højre del af billedet, value: hoejre }
+          - name: video
+            label: Velkomst med video (under toppen)
+            widget: object
+            hint: "Egen sektion lige under toppen af forsiden, før den personlige hilsen, med tekst, knapper og videoen. Tomt link = ingen videosektion."
+            fields:
+              - { name: overtitel, label: Lille overskrift, widget: string, required: false, hint: "Fx Velkommen" }
+              - { name: overskrift, label: Overskrift, widget: string, required: false }
+              - { name: tekst, label: Kort tekst, widget: text, required: false }
+              - { name: youtube, label: Link til videoen på YouTube, widget: string, required: false, hint: "Kopiér linket fra YouTube, fx https://www.youtube.com/watch?v=... eller et Shorts-link. Tomt felt = ingen videosektion." }
+              - { name: billede, label: Eget forsidebillede (valgfrit), widget: image, required: false, choose_url: false, hint: "Tomt felt = billedet fra YouTube bruges automatisk." }
+              - name: format
+                label: Format
+                widget: select
+                default: staaende
+                options:
+                  - { label: Stående (9:16), value: staaende }
+                  - { label: Liggende (16:9), value: liggende }
+              - { name: knaptekst, label: Tekst på linket til flere videoer, widget: string, required: false, hint: "Linket fører til siden Inspiration og vises, når der er videoer på den. Fx Se flere videoer" }
+          - name: intro
+            label: Personlig hilsen
+            widget: object
+            fields:
+              - { name: overtitel, label: Lille overskrift, widget: string, required: false, hint: "Fx Om mig" }
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: tekst, label: Tekst, widget: markdown, buttons: [bold, italic, link], editor_components: [], hint: "Første afsnit vises lidt større." }
+              - { name: billede, label: Portræt, widget: image, required: false, choose_url: false, hint: "Stående billede, gerne 4:5. Vises i en bueramme." }
+              - { name: billede_alt, label: Beskrivelse af portrættet, widget: string, required: false }
+              - { name: hilsen, label: Hilsen før underskriften, widget: string, required: false, hint: "Fx Kærlig hilsen" }
+              - { name: underskrift, label: Underskrift, widget: string, required: false, hint: "Vises med håndskrift. Tomt felt = ingen underskrift." }
+          - { name: ydelser_overskrift, label: Overskrift over ydelserne, widget: string }
+          - name: arrangementer
+            label: Boksen med kommende events
+            widget: object
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+              - { name: knaptekst, label: Tekst på knappen, widget: string }
+          - name: priser
+            label: Boksen med priser
+            widget: object
+            hint: Selve priserne hentes fra Ydelser og fra Pris og kontakt.
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: knaptekst, label: Tekst på knappen, widget: string }
+          - name: anbefalinger
+            label: Anbefalinger på forsiden
+            widget: object
+            hint: Vælg hvilke anbefalinger der vises, under Faste sider, Anbefalinger.
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: knaptekst, label: Tekst på knappen, widget: string }
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+      - name: om-mig
+        label: Om mig
+        icon: person
+        file: src/sider/om-mig.md
+        format: frontmatter
+        fields:
+          - { name: titel, label: Lille overskrift, widget: string }
+          - { name: overskrift, label: Overskrift, widget: string }
+          - { name: billede, label: Portræt, widget: image, required: false, choose_url: false }
+          - { name: billede_alt, label: Beskrivelse af billedet, widget: string, required: false }
+          - name: body
+            label: Tekst
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, bulleted-list]
+            editor_components: []
+          - { name: seo_titel, label: Titel i Google, widget: string, required: false }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text, required: false }
+
+      - name: anbefalinger
+        label: Anbefalinger
+        icon: format_quote
+        file: src/_data/anbefalinger.json
+        fields:
+          - { name: overskrift, label: Overskrift, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: note, label: Note under anbefalingerne, widget: text, hint: "Gør det tydeligt, at det er personlige oplevelser." }
+          - name: liste
+            label: Anbefalinger
+            label_singular: anbefaling
+            widget: list
+            summary: "{{navn}}, {{by}}"
+            collapsed: true
+            hint: Træk i anbefalingerne for at ændre rækkefølgen.
+            fields:
+              - { name: navn, label: Navn, widget: string }
+              - { name: by, label: By, widget: string }
+              - name: ydelse
+                label: Handler om
+                widget: select
+                options:
+                  - { label: Clairvoyance, value: clairvoyance }
+                  - { label: Healing, value: healing }
+                  - { label: Begge dele, value: begge }
+              - { name: tekst, label: Tekst, widget: text, hint: "Skriv præcis som kunden har skrevet. Lav en tom linje mellem afsnit." }
+              - { name: samtykke, label: Kunden har givet samtykke til offentliggørelse, widget: boolean, default: false, hint: "Anbefalingen vises kun, når der er sat flueben her." }
+              - { name: forside, label: Vis på forsiden, widget: boolean, default: false }
+              - { name: ydelsesside, label: Vis på siden for ydelsen, widget: boolean, default: false }
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+      - name: prisside
+        label: Pris og kontakt
+        icon: payments
+        file: src/_data/prisside.json
+        fields:
+          - { name: overskrift, label: Overskrift, widget: string }
+          - { name: kontakt_tekst, label: Tekst om kontakt, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - name: klippekort
+            label: Klippekort
+            widget: object
+            hint: Priserne for clairvoyance og healing rettes under Ydelser.
+            fields:
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+              - { name: antal, label: Antal klip, widget: string, hint: "Fx 5 klip" }
+              - { name: pris, label: Pris i kroner, widget: number, value_type: int, min: 0, hint: "Kun tallet, fx 3500. Sæt 0 for at skjule klippekortet." }
+              - { name: note, label: Lille tekst, widget: string }
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+      - name: arrangementside
+        label: Siden med kommende events
+        icon: event_note
+        file: src/_data/arrangementside.json
+        fields:
+          - { name: overskrift, label: Overskrift, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: tom_tekst, label: Tekst når der ingen events er, widget: string, hint: "Fx Nye events er under udarbejdelse." }
+          - { name: tom_undertekst, label: Lille tekst når der ingen events er, widget: text, required: false }
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+      - name: inspiration
+        label: Inspiration og videoer
+        icon: smart_display
+        file: src/_data/inspiration.json
+        fields:
+          - { name: overskrift, label: Overskrift, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: tom_tekst, label: Tekst når der ingen videoer er, widget: string }
+          - name: videoer
+            label: Videoer
+            label_singular: video
+            widget: list
+            summary: "{{titel}}"
+            collapsed: true
+            hint: Siden og menupunktet Inspiration vises først, når mindst én video er slået til.
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: beskrivelse, label: Kort tekst, widget: text, required: false }
+              - { name: youtube, label: Link til videoen på YouTube, widget: string, hint: "Kopiér linket fra YouTube, fx https://www.youtube.com/watch?v=... eller et Shorts-link." }
+              - { name: billede, label: Eget forsidebillede (valgfrit), widget: image, required: false, choose_url: false, hint: "Tomt felt = billedet fra YouTube bruges automatisk." }
+              - name: format
+                label: Format
+                widget: select
+                default: liggende
+                options:
+                  - { label: Liggende (16:9), value: liggende }
+                  - { label: Stående (9:16), value: staaende }
+              - { name: vis, label: Vis på hjemmesiden, widget: boolean, default: true }
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+      - name: privatlivspolitik
+        label: Privatlivspolitik
+        icon: shield
+        file: src/sider/privatlivspolitik.md
+        format: frontmatter
+        fields:
+          - { name: overskrift, label: Overskrift, widget: string }
+          - name: body
+            label: Tekst
+            widget: markdown
+            buttons: [bold, italic, link, heading-two, bulleted-list]
+            editor_components: []
+          - { name: seo_titel, label: Titel i Google, widget: string }
+          - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
+
+  # ---------------------------------------------------------------
+  - name: indstillinger
+    label: Kontakt og indstillinger
+    icon: settings
+    files:
+      - name: kontakt
+        label: Kontaktoplysninger
+        icon: call
+        file: src/_data/kontakt.json
+        fields:
+          - { name: navn, label: Navn, widget: string }
+          - { name: titel, label: Titel, widget: string, hint: "Vises under navnet, fx Healing & Clairvoyance." }
+          - { name: telefon, label: Telefon og SMS, widget: string, hint: "Skriv nummeret som det skal vises, fx 21 45 17 02." }
+          - { name: email, label: Email, widget: string }
+          - { name: mobilepay, label: MobilePay-nummer til events, widget: string, required: false, hint: "Dit MobilePay-nummer til virksomheder. Vises ved tilmelding til events, der har en pris. Tomt felt = vises ikke." }
+          - { name: steder, label: Hvor tilbyder du sessioner?, widget: string, hint: "Vises i bunden af siden og i bookingboksen." }
+          - name: adresse
+            label: Adresse 1 (Helsingør)
+            widget: object
+            fields:
+              - { name: gade, label: Vejnavn og husnummer, widget: string }
+              - { name: postnummer, label: Postnummer, widget: string }
+              - { name: by, label: By, widget: string }
+          - name: adresse2
+            label: Adresse 2 (Frederiksberg)
+            widget: object
+            required: false
+            hint: "Tomt vejnavn = kun adresse 1 vises."
+            fields:
+              - { name: gade, label: Vejnavn og husnummer, widget: string, required: false, hint: "Fx Lykkeholms Allé 33B, 1. th." }
+              - { name: postnummer, label: Postnummer, widget: string, required: false }
+              - { name: by, label: By, widget: string, required: false }
+          - { name: sms_tekst, label: Forslag til SMS ved booking, widget: text, hint: "Teksten står klar i kundens SMS, når de trykker på en bookingknap på mobilen." }
+          - { name: instagram, label: Link til Instagram, widget: string, required: false, hint: "Hele linket, fx https://www.instagram.com/... Tomt felt = vises ikke." }
+          - { name: facebook, label: Link til Facebook, widget: string, required: false, hint: "Hele linket, fx https://www.facebook.com/... Tomt felt = vises ikke." }
+          - { name: youtube, label: Link til YouTube-kanalen, widget: string, required: false, hint: "Hele linket til kanalen, fx https://www.youtube.com/@... Tomt felt = vises ikke." }
+
+      - name: generelt
+        label: Gratis samtale og deling
+        icon: tune
+        file: src/_data/generelt.json
+        fields:
+          - name: samtale
+            label: Boksen med gratis samtale
+            widget: object
+            hint: Vises på forsiden, på ydelserne, under anbefalinger og under Pris og kontakt.
+            fields:
+              - { name: vis, label: Vis boksen, widget: boolean, default: true }
+              - { name: overskrift, label: Overskrift, widget: string }
+              - { name: tekst, label: Tekst, widget: text }
+              - { name: knaptekst, label: Tekst på knappen, widget: string }
+              - { name: sms_tekst, label: Forslag til SMS, widget: text }
+          - { name: seo_beskrivelse, label: Standardbeskrivelse i Google, widget: text, hint: "Bruges på sider, der ikke har deres egen beskrivelse." }
+          - { name: delingsbillede, label: Billede når siden deles, widget: image, choose_url: false, hint: "Vises når hjemmesiden deles på Facebook og i beskeder. Gerne 1200 x 630 pixels." }
+          - { name: sidebanner, label: Stemningsbillede øverst på undersiderne, widget: image, required: false, choose_url: false, hint: "Et roligt, lyst billede uden personer, fx himmel og vand. Det tones lyst, så teksten kan læses." }
