@@ -30,7 +30,7 @@ eleventyComputed:
     <nav class="hero__menu" aria-label="Genveje">
       <ul>
         {#- Anbefalinger og Inspiration står længere nede på forsiden og i menuen i toppen og bunden -#}
-        {%- for punkt in menu %}{% if punkt.url not in ["/anbefalinger/", "/inspiration/"] %}
+        {%- for punkt in menu %}{% if punkt.url not in ["/inspiration/"] %}
         <li><a class="pille" href="{{ punkt.url }}">{{ punkt.tekst }}</a></li>
         {%- endif %}{% endfor %}
       </ul>

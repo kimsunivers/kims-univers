@@ -1,5 +1,7 @@
 # Kim Nielsen, Healing & Clairvoyance
 
+Live på https://www.kims-univers.dk. Repo: `kimsunivers/kims-univers`. Netlify-projekt: `kims-univers`. Den udførlige håndbog til Kim, Chanel og kommende udviklere ligger hos Morten (Claude Docs: "Kims Univers: håndbog til hjemmesiden").
+
 Hjemmeside bygget med Eleventy 3 og Nunjucks. Indholdet ligger som markdown og JSON i `src/` og redigeres i kontrolpanelet (Sveltia CMS) på `/admin`. GitHub gemmer filerne og alle versioner. Netlify bygger og hoster siden og står for login til kontrolpanelet.
 
 ## Kom i gang lokalt
@@ -66,7 +68,7 @@ Andet:
 
 ## Opsætning af GitHub og Netlify
 
-1. Opret et **privat** repo på GitHub og skub projektet op.
+1. Opret et **offentligt** repo på GitHub og skub projektet op. Netlifys gratis plan har kun ét medlem og blokerer udgivelser fra andre end ejeren på private repoer; offentlige repoer har ingen begrænsning. Der ligger ingen hemmeligheder i projektet.
 2. Ret `repo:` i `src/admin/config.yml` til `brugernavn/repo`. Ret `site_url` samme sted og `url` i `src/_data/site.json`.
 3. Netlify: "Add new site" > "Import from Git" > vælg repoet. Build-kommando og Node-version står i `netlify.toml`.
 4. GitHub: Settings > Developer settings > OAuth Apps > New. Homepage: sidens adresse. Callback URL: `https://api.netlify.com/auth/done`.

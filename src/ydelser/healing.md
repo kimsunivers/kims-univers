@@ -3,13 +3,13 @@ order: 2
 titel: "Healing"
 overskrift: "En stund med ro, balance og fornyet energi"
 kort_tekst: "Et rum, hvor du kan give slip, finde tilbage til roen og opleve større balance og klarhed."
-varighed: 75
+varighed: 50
 pris: 900
 billede: "/assets/uploads/kim-healing-haender.webp"
 billede_alt: "Kim Nielsen giver healing med hænderne over en klient, der ligger på briksen med lukkede øjne"
 knaptekst: "Book din healing"
 seo_titel: "Healing i Helsingør og på Frederiksberg"
-seo_beskrivelse: "Healing med fokus på ro, balance og fornyet energi. Sid i en stol eller lig på briksen. 75 minutter, 900 kr. Book via SMS."
+seo_beskrivelse: "Healing med fokus på ro, balance og fornyet energi. Sid i en stol eller lig på briksen. 50 minutter, 900 kr. Book via SMS."
 ---
 
 ## Hvem henvender healing sig egentlig til?
