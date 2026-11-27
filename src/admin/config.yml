@@ -16,7 +16,7 @@ backend:
 
 publish_mode: simple
 app_title: Kontrolpanel, Kim Nielsen
-site_url: https://kims-univers.netlify.app
+site_url: https://www.kims-univers.dk
 logo_url: /favicon.svg
 
 media_folder: src/assets/uploads
