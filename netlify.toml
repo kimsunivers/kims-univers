@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = "_site"
+  # Sletninger fra kontrolpanelet (commit-beskeden starter med "Sletter") bygges ikke med det samme,
+  # men kommer med ved næste "Gem og udgiv". Exit 0 = spring over, 1 = byg. Sparer Netlify-credits.
+  ignore = "git log -1 --pretty=%s | grep -q '^Sletter '"
 
 [build.environment]
   NODE_VERSION = "24"

@@ -6,7 +6,9 @@ backend:
   repo: kimsunivers/kims-univers
   branch: main
   base_url: https://api.netlify.com # Login via GitHub OAuth gennem Netlify
-  # skip_ci: true # Slå til, hvis der gemmes meget. Så bygges siden ikke ved hver gemning.
+  # Gemte rettelser bygges ikke med det samme (sparer Netlify-credits). Kim udgiver alt på én gang ved at vælge
+  # pilen ved "Gem" > "Gem og udgiv" på sin sidste rettelse. Sletninger venter også (se ignore i netlify.toml).
+  skip_ci: true
   commit_messages:
     create: 'Opretter {{collection}}: "{{slug}}"'
     update: 'Opdaterer {{collection}}: "{{slug}}"'

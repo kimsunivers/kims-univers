@@ -75,6 +75,6 @@ Andet:
 
 ## Godt at vide
 
-- Netlifys gratisplan giver 300 credits om måneden, og hvert build koster 15. Det svarer til ca. 20 gemninger i kontrolpanelet om måneden. Gemmer kunden meget, kan `skip_ci: true` slås til i `config.yml` (så bygges der ikke ved hver gemning), eller man kan skifte til Netlify Personal.
+- Netlifys gratisplan giver 300 credits om måneden, og hvert build koster 15 (ca. 20 udgivelser om måneden). Løber de tør, sættes siden på pause til næste måned. Derfor står `skip_ci: true` i `config.yml`: Gemninger i kontrolpanelet bygges ikke (commit-beskeden får `[skip ci]`), og Kim udgiver alt på én gang ved at vælge pilen ved **Gem** > **Gem og udgiv** på sin sidste rettelse. Sletninger (commit-beskeden starter med "Sletter") springes over af `ignore` i `netlify.toml` og kommer med ved næste udgivelse. Start derfor aldrig selv en commit-besked med "Sletter". Knappen **Udgiv ændringer** øverst virker kun, hvis der er sat en Netlify build hook ind under Indstillinger > Avanceret i den enkelte browser; den bruges ikke her (adressen må ikke stå i projektet, da det er offentligt). Egne `git push` bygger også, så saml rettelser.
 - Vedligehold er minimalt, ca. 1 til 2 timer om året, fx når Node-versionen udløber (Node 24 er understøttet til april 2028).
 - Sveltia opdateres ikke automatisk. Ret versionsnummeret i `src/admin/index.html`, og kør `npm run test:felter`, før det lægges online.
