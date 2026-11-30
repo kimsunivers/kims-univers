@@ -146,45 +146,83 @@
     if (tilmelding) tilmelding.hidden = true;
   }
 
-  // Videokortet i den personlige hilsen: videoen åbnes i et vindue og hentes først fra YouTube ved klik
+  // YouTube-afspiller, der først hentes ved klik (ingen cookies før da). enablejsapi=1 får afspilleren til at
+  // fortælle siden, hvad den laver (via postMessage), så vi kan reagere, når videoen er slut.
+  var YT = "https://www.youtube-nocookie.com";
+  function youtubeIframe(id, titel, ekstra) {
+    var iframe = document.createElement("iframe");
+    iframe.src = YT + "/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0" + (ekstra || "") +
+      "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    iframe.title = titel || "Video";
+    iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    return iframe;
+  }
+  // Kalder naarSlut(), når videoen er spillet færdig (afspillerens tilstand 0). Giver en oprydningsfunktion tilbage.
+  // Svarer YouTube ikke, sker der bare ingenting, og man lukker selv videoen som før.
+  function vedSlut(iframe, naarSlut) {
+    var svar = false, forsoeg = 0, ping = null, faerdig = false;
+    function send(besked) { try { iframe.contentWindow.postMessage(JSON.stringify(besked), YT); } catch (x) {} }
+    function lyt() { send({ event: "listening", id: 1, channel: "widget" }); send({ event: "command", func: "addEventListener", args: ["onStateChange"], id: 1, channel: "widget" }); }
+    function modtag(e) {
+      if (e.origin !== YT || e.source !== iframe.contentWindow) return;
+      var data;
+      try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!data || !data.event) return;
+      svar = true;
+      var tilstand = data.event === "onStateChange" ? data.info : (data.info && typeof data.info === "object" ? data.info.playerState : undefined);
+      if (tilstand === 0 && !faerdig) { faerdig = true; ryd(); naarSlut(); }
+    }
+    function ryd() { window.removeEventListener("message", modtag); if (ping) clearInterval(ping); }
+    window.addEventListener("message", modtag);
+    iframe.addEventListener("load", function () {
+      lyt();
+      ping = setInterval(function () { if (svar || ++forsoeg > 20) { clearInterval(ping); ping = null; return; } lyt(); }, 500);
+    });
+    return ryd;
+  }
+
+  // Videokortet på forsiden: videoen åbnes i et vindue og hentes først fra YouTube ved klik.
+  // Når videoen er slut, lukker vinduet af sig selv, så man er tilbage på siden.
   var vindue = document.querySelector("[data-videovindue-dialog]");
   if (vindue) {
     var vindueRamme = vindue.querySelector(".videovindue__ramme");
+    var rydVindue = null;
     document.querySelectorAll("[data-videovindue]").forEach(function (kort) {
       kort.addEventListener("click", function () {
         var id = kort.getAttribute("data-videovindue");
         if (!id) return;
         if (typeof vindue.showModal !== "function") { window.open("https://www.youtube.com/watch?v=" + encodeURIComponent(id), "_blank", "noopener"); return; }
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
-        iframe.title = kort.getAttribute("data-titel") || "Video";
-        iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
+        var iframe = youtubeIframe(id, kort.getAttribute("data-titel"), "&playsinline=1");
         vindueRamme.className = "videovindue__ramme videovindue__ramme--" + (kort.getAttribute("data-format") || "staaende");
         vindueRamme.innerHTML = "";
         vindueRamme.appendChild(iframe);
+        if (rydVindue) rydVindue();
+        rydVindue = vedSlut(iframe, function () { if (vindue.open) vindue.close(); });
         vindue.showModal();
       });
     });
     vindue.querySelector(".videovindue__luk").addEventListener("click", function () { vindue.close(); });
     vindue.addEventListener("click", function (e) { if (e.target === vindue) vindue.close(); });
-    vindue.addEventListener("close", function () { vindueRamme.innerHTML = ""; });
+    vindue.addEventListener("close", function () { if (rydVindue) { rydVindue(); rydVindue = null; } vindueRamme.innerHTML = ""; });
   }
 
-  // Videoer hentes først fra YouTube, når man klikker (ingen cookies før da)
+  // Videoer på Inspiration hentes først fra YouTube, når man klikker (ingen cookies før da).
+  // Når en video er slut, vises stillbilledet igen i stedet for YouTubes slutskærm.
   document.querySelectorAll("[data-video]").forEach(function (ramme) {
     var start = ramme.querySelector(".video__start");
     if (!start) return;
     start.addEventListener("click", function () {
       var id = ramme.getAttribute("data-video");
       if (!id) return;
-      var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
-      iframe.title = ramme.getAttribute("data-titel") || "Video";
-      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
+      var original = Array.prototype.slice.call(ramme.childNodes);
+      var iframe = youtubeIframe(id, ramme.getAttribute("data-titel"));
       ramme.innerHTML = "";
       ramme.appendChild(iframe);
+      vedSlut(iframe, function () {
+        ramme.innerHTML = "";
+        original.forEach(function (n) { ramme.appendChild(n); });
+      });
     });
   });
 })();
