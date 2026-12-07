@@ -14,6 +14,9 @@ export default function (eleventyConfig) {
     "src/assets/uploads": "assets/uploads",
     "src/admin": "admin",
     "src/assets/favicon.svg": "favicon.svg",
+    "src/assets/favicon.ico": "favicon.ico",
+    "src/assets/favicon-192.png": "favicon-192.png",
+    "src/assets/apple-touch-icon.png": "apple-touch-icon.png",
   });
 
   // Chromes midlertidige filer fra kontrolpanelet må ikke udløse en ny build
