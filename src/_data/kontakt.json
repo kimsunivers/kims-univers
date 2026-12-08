@@ -4,7 +4,7 @@
   "telefon": "21 45 17 02",
   "email": "kontakt@kims-univers.dk",
   "mobilepay": "",
-  "steder": "Frederiksberg og Helsingør",
+  "steder": "Helsingør, Frederiksberg og Østerbro",
   "adresse": {
     "gade": "Eremitvej 16A",
     "postnummer": "3000",
@@ -15,7 +15,12 @@
     "postnummer": "1902",
     "by": "Frederiksberg C"
   },
-  "sms_tekst": "Hej Kim. Jeg vil gerne booke en session. Mit navn er: \nJeg ønsker (clairvoyance, healing eller en kombination): \nSted (Helsingør eller Frederiksberg): \nJeg foretrækker denne dag: ",
+  "adresse3": {
+    "gade": "Masnedøgade 20, 2. sal (hos Salig)",
+    "postnummer": "2100",
+    "by": "København Ø"
+  },
+  "sms_tekst": "Hej Kim. Jeg vil gerne booke en session. Mit navn er: \nJeg ønsker (clairvoyance, healing eller en kombination): \nSted (Helsingør, Frederiksberg eller Østerbro): \nJeg foretrækker denne dag: ",
   "instagram": "https://www.instagram.com/kims_univers/",
   "facebook": "https://www.facebook.com/profile.php?id=61596286121841",
   "youtube": "https://www.youtube.com/@KimNielsen-b5c"

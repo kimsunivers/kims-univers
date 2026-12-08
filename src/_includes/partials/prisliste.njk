@@ -5,6 +5,13 @@
     <dd>{{ y.data.pris | kr }}</dd>
   </div>
   {%- endfor %}
+  {%- set ko = prisside.kombination %}
+  {%- if ko and ko.pris %}
+  <div class="prisliste__raekke">
+    <dt>{{ ko.titel }} <span>{{ ko.varighed }} minutter</span></dt>
+    <dd>{{ ko.pris | kr }}</dd>
+  </div>
+  {%- endif %}
   {%- set kk = prisside.klippekort %}
   {%- if kk and kk.pris and not udenKlippekort %}
   <div class="prisliste__raekke">

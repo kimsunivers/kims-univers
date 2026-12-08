@@ -267,6 +267,15 @@ collections:
               - { name: antal, label: Antal klip, widget: string, hint: "Fx 5 klip" }
               - { name: pris, label: Pris i kroner, widget: number, value_type: int, min: 0, hint: "Kun tallet, fx 3500. Sæt 0 for at skjule klippekortet." }
               - { name: note, label: Lille tekst, widget: string }
+          - name: kombination
+            label: Kombination (clairvoyance og healing)
+            widget: object
+            required: false
+            hint: Vises i prislisten under clairvoyance og healing.
+            fields:
+              - { name: titel, label: Navn, widget: string, hint: "Fx Clairvoyance og healing" }
+              - { name: varighed, label: Varighed i minutter, widget: number, value_type: int, min: 0 }
+              - { name: pris, label: Pris i kroner, widget: number, value_type: int, min: 0, hint: "Kun tallet, fx 1300. Sæt 0 for at skjule kombinationen." }
           - { name: seo_titel, label: Titel i Google, widget: string }
           - { name: seo_beskrivelse, label: Beskrivelse i Google, widget: text }
 
@@ -358,6 +367,15 @@ collections:
             hint: "Tomt vejnavn = kun adresse 1 vises."
             fields:
               - { name: gade, label: Vejnavn og husnummer, widget: string, required: false, hint: "Fx Lykkeholms Allé 33B, 1. th." }
+              - { name: postnummer, label: Postnummer, widget: string, required: false }
+              - { name: by, label: By, widget: string, required: false }
+          - name: adresse3
+            label: Adresse 3 (Østerbro)
+            widget: object
+            required: false
+            hint: "Tomt vejnavn = adressen vises ikke."
+            fields:
+              - { name: gade, label: Vejnavn og husnummer, widget: string, required: false, hint: "Fx Masnedøgade 20, 2. sal (hos Salig)" }
               - { name: postnummer, label: Postnummer, widget: string, required: false }
               - { name: by, label: By, widget: string, required: false }
           - { name: sms_tekst, label: Forslag til SMS ved booking, widget: text, hint: "Teksten står klar i kundens SMS, når de trykker på en bookingknap på mobilen." }

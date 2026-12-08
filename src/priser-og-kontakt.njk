@@ -24,10 +24,11 @@ eleventyComputed:
       <dl class="kontaktliste">
         <div><dt>SMS og telefon</dt><dd><a href="{{ kontakt.telefon | telLink }}">{{ kontakt.telefon }}</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:{{ kontakt.email }}">{{ kontakt.email }}</a></dd></div>
-        {%- set a1 = kontakt.adresse %}{% set a2 = kontakt.adresse2 %}{% set toAdresser = a2 and a2.gade %}
+        {%- set a1 = kontakt.adresse %}{% set a2 = kontakt.adresse2 %}{% set a3 = kontakt.adresse3 %}{% set toAdresser = (a2 and a2.gade) or (a3 and a3.gade) %}
         <div><dt>{{ "Adresser" if toAdresser else "Adresse" }}</dt><dd>
           <span class="kontaktliste__adresse">{{ a1.gade }}<br>{{ a1.postnummer }} {{ a1.by }}</span>
-          {%- if toAdresser %}<span class="kontaktliste__adresse">{{ a2.gade }}<br>{{ a2.postnummer }} {{ a2.by }}</span>{% endif -%}
+          {%- if a2 and a2.gade %}<span class="kontaktliste__adresse">{{ a2.gade }}<br>{{ a2.postnummer }} {{ a2.by }}</span>{% endif -%}
+          {%- if a3 and a3.gade %}<span class="kontaktliste__adresse">{{ a3.gade }}<br>{{ a3.postnummer }} {{ a3.by }}</span>{% endif -%}
         </dd></div>
         <div><dt>Sessioner</dt><dd>{{ kontakt.steder }}</dd></div>
       </dl>
