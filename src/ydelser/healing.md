@@ -30,7 +30,11 @@ Du vælger selv, om du vil sidde behageligt i en stol eller ligge fuldt påklæd
 
 Under healingen er fokus på at skabe bedre balance i energierne og give plads til mere ro, nærvær og klarhed.
 
-Nogle gange kan en enkelt session være tilstrækkelig til at give den ønskede oplevelse. Andre gange kan et længere forløb være relevant, eventuelt med en kombination af healing og clairvoyance.
+Min rolle i healingen af dig er alene, at jeg stiller mig til rådighed som kanal for energierne. Jeg kan derfor ikke love dig et bestemt resultat på et bestemt tidspunkt.  
+
+Nogle gange kan en enkelt session være tilstrækkelig til at give den ønskede oplevelse. Andre gange kan et længere forløb være relevant, eventuelt med en kombination af healing og clairvoyance. 
+
+Jeg gør særskilt opmærksom på, at healing ikke erstatter lægefaglig behandling og kompetance.
 
 Efter healingen tager vi os tid til at tale om din oplevelse og følge op på sessionen.
 
