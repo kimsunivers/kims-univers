@@ -22,6 +22,9 @@
   <meta property="og:image" content="{{ delBillede }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#FBF6EE">
+  {%- if site.meta_domaene %}
+  <meta name="facebook-domain-verification" content="{{ site.meta_domaene }}">
+  {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -35,6 +38,9 @@
   <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
+  {%- if site.meta_pixel %}
+  <script src="/assets/js/samtykke.js?v={{ build.version }}" data-pixel="{{ site.meta_pixel }}" defer></script>
+  {%- endif %}
   {%- if jsonld == "forside" %}{% include "partials/jsonld-forside.njk" %}{% endif %}
   {%- if jsonld == "arrangement" %}{% include "partials/jsonld-arrangement.njk" %}{% endif %}
 </head>
@@ -46,5 +52,6 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  {%- if site.meta_pixel %}{% include "partials/cookiebanner.njk" %}{% endif %}
 </body>
 </html>

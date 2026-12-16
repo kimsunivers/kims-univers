@@ -63,7 +63,7 @@ Andet:
 - **Events** forsvinder af sig selv dagen efter, de er afholdt, både når siden bygges og i browseren. Der skal altså ikke bygges hver dag. Er der ingen events, vises teksten "Nye events er under udarbejdelse" (rettes under Siden med kommende events).
 - **Adresser** på ydelser og events laves ud fra titlen, første gang de gemmes, og ændrer sig ikke bagefter. Omdøbes en fil, ændres adressen, og delte links holder op med at virke.
 - **Anbefalinger** vises kun, når der er flueben i "Kunden har givet samtykke".
-- **Videoer** hentes først fra YouTube, når man klikker. Indtil da sættes ingen cookies. Siden bruger ingen cookies og har derfor intet cookie-banner.
+- **Videoer** hentes først fra YouTube, når man klikker. Indtil da sættes ingen cookies. Siden sætter kun cookies, hvis den besøgende siger ja i cookiebanneret (Meta-pixel, se nedenfor).
 - **Booking** foregår via SMS. Knapperne åbner en SMS med en færdig tekst på mobilen.
 
 ## Opsætning af GitHub og Netlify
@@ -80,3 +80,12 @@ Andet:
 - Netlifys gratisplan giver 300 credits om måneden, og hvert build koster 15 (ca. 20 udgivelser om måneden). Løber de tør, sættes siden på pause til næste måned. Derfor står `skip_ci: true` i `config.yml`: Gemninger i kontrolpanelet bygges ikke (commit-beskeden får `[skip ci]`), og Kim udgiver alt på én gang ved at vælge pilen ved **Gem** > **Gem og udgiv** på sin sidste rettelse. Sletninger (commit-beskeden starter med "Sletter") springes over af `ignore` i `netlify.toml` og kommer med ved næste udgivelse. Start derfor aldrig selv en commit-besked med "Sletter". Knappen **Udgiv ændringer** øverst virker kun, hvis der er sat en Netlify build hook ind under Indstillinger > Avanceret i den enkelte browser; den bruges ikke her (adressen må ikke stå i projektet, da det er offentligt). Egne `git push` bygger også, så saml rettelser.
 - Vedligehold er minimalt, ca. 1 til 2 timer om året, fx når Node-versionen udløber (Node 24 er understøttet til april 2028).
 - Sveltia opdateres ikke automatisk. Ret versionsnummeret i `src/admin/index.html`, og kør `npm run test:felter`, før det lægges online.
+
+## Meta-pixel og cookiebanner
+
+- Pixel-ID og domænetag står i `src/_data/site.json` (`meta_pixel`, `meta_domaene`). Står `meta_pixel` tom, forsvinder banner, pixel og knappen "Cookieindstillinger" helt.
+- `src/assets/js/samtykke.js` henter først Metas pixel, når man trykker "Ja, gerne". Valget gemmes i browseren (localStorage `kims-univers-samtykke`) i 12 måneder. Siger man nej, slettes `_fbp` og `_fbc`.
+- Hændelser: PageView, Lead ved klik på SMS-links og Contact ved klik på telefon og mail.
+- Banneret ligger i `src/_includes/partials/cookiebanner.njk`. "Nej tak" og "Ja, gerne" skal altid være lige synlige.
+- Ændres pixlen eller hændelserne, skal afsnittet "Cookies og Metas pixel" i privatlivspolitikken passe.
+

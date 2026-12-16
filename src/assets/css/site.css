@@ -750,3 +750,15 @@ html:has(.videovindue[open]) { overflow: hidden; }
 @keyframes kn-billede { from { opacity: 0; transform: scale(1.07); } 35% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
 @keyframes kn-op { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes kn-linje { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+
+/* Cookiebanner (kun når Meta-pixlen er slået til i site.json) */
+.cookiebanner { position: fixed; z-index: 60; left: var(--kant); right: var(--kant); bottom: var(--kant); display: flex; justify-content: center; pointer-events: none; }
+.cookiebanner[hidden] { display: none; }
+.cookiebanner__indre { pointer-events: auto; max-width: 34rem; width: 100%; background: var(--papir); color: var(--blaek); border: 1px solid var(--linje); border-radius: var(--radius); box-shadow: var(--skygge); padding: 1.25rem 1.4rem; }
+.cookiebanner__titel { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.cookiebanner__tekst { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--blaek-bloed); }
+.cookiebanner__tekst a { color: var(--guld-moerk); }
+.cookiebanner__knapper { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+@media (min-width: 48em) { .cookiebanner { justify-content: flex-start; } }
+.bund__lovlinks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.bund__cookieknap { min-height: 44px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }

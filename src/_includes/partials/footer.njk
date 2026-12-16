@@ -40,6 +40,7 @@
   </div>
   <div class="bund__linje">
     <p>&copy; {{ build.aar }} {{ kontakt.navn }}</p>
-    <p><a href="/privatlivspolitik/">Privatlivspolitik</a></p>
+    <p class="bund__lovlinks"><a href="/privatlivspolitik/">Privatlivspolitik</a>
+      {%- if site.meta_pixel %}<button type="button" class="bund__cookieknap" data-cookieindstillinger>Cookieindstillinger</button>{% endif %}</p>
   </div>
 </footer>
